@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $5\\times n$ arrays $A=(a_{r,j})$ with entries in $\\{0,1,2,3,4,5\\}$. Index rows and columns from zero. Impose the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "def HardinA233260Target.normal {n : ℕ} (A : Fin 5 × Fin n → Fin 6) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The top-left entry is $a_{0,0}=0$.",
+      "id": "top-left",
+      "lean_fragment": "  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The two entries at each horizontal pair $(r,j),(r,j+1)$ and each antidiagonal pair $(r,j+1),(r+1,j)$ are distinct and their sum differs from $5$. These rules apply whenever both cells lie in the array.",
+      "id": "adjacency",
+      "lean_fragment": "    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 5),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In the order of increasing row-major index $rn+j$, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$. Colours may be absent.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def HardinA233260Target.normal {n : ℕ} (A : Fin 5 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each array satisfying the stated first-occurrence and adjacency constraints is counted once. Width is a positive integer.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def HardinA233260Target.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin 5 × Fin n → Fin 6 => HardinA233260Target.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Hardin’s empirical assertion that the following equality holds in $\\mathbb{Z}$ for every integer $n>11$.\n\n$$\n\\begin{aligned}\na(n)={}&512a(n-1)-65536a(n-2)+2490368a(n-3)\\\\\n&+17825792a(n-4)-2818572288a(n-5)\\\\\n&+51539607552a(n-6)-274877906944a(n-7).\n\\end{aligned}\n$$",
+      "id": "seven-lag-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℤ, 11 < n →\n    (HardinA233260Target.count n.toNat : ℤ) =\n      512 * (HardinA233260Target.count (n - 1).toNat : ℤ) -\n      65536 * (HardinA233260Target.count (n - 2).toNat : ℤ) +\n      2490368 * (HardinA233260Target.count (n - 3).toNat : ℤ) +\n      17825792 * (HardinA233260Target.count (n - 4).toNat : ℤ) -\n      2818572288 * (HardinA233260Target.count (n - 5).toNat : ℤ) +\n      51539607552 * (HardinA233260Target.count (n - 6).toNat : ℤ) -\n      274877906944 * (HardinA233260Target.count (n - 7).toNat : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition directly formalizes the complete counting definition and the universal signed recurrence. Trureturing has a full proof in HardinA233260Literal.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, and the reviewed solution transports that theorem through equality of counts.",
+      "credit": "The original conjecture is R. H. Hardin’s OEIS A233260, NAME, OFFSET, FORMULA and AUTHOR fields, entry dated 6 December 2013, revision 7. Credit for the later formal proof belongs to Trureturing, as registered in Blueprint Theorem 1.31.",
+      "motivation": "Hardin’s OEIS A233260 records an empirical seven-lag recurrence for normalized five-row, six-colour antidiagonal arrays. The identity determines every count from width twelve using the earlier counts.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $5\\times n$ arrays $A=(a_{r,j})$ with entries in $\\{0,1,2,3,4,5\\}$. Index rows and columns from zero. Impose the following conditions.\n\n- The top-left entry is $a_{0,0}=0$.\n- The two entries at each horizontal pair $(r,j),(r,j+1)$ and each antidiagonal pair $(r,j+1),(r+1,j)$ are distinct and their sum differs from $5$. These rules apply whenever both cells lie in the array.\n- In the order of increasing row-major index $rn+j$, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$. Colours may be absent.\n\nProve or disprove Hardin’s empirical assertion that the following equality holds in $\\mathbb{Z}$ for every integer $n>11$.\n\n$$\n\\begin{aligned}\na(n)={}&512a(n-1)-65536a(n-2)+2490368a(n-3)\\\\\n&+17825792a(n-4)-2818572288a(n-5)\\\\\n&+51539607552a(n-6)-274877906944a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin’s seven-lag recurrence for five-row antidiagonal arrays (OEIS A233260)"
+    },
+    "zh": {
+      "contribution": "冻结命题直接形式化原阵列计数定义以及全部整数宽度大于十一时的带符号递推式。Trureturing 在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 HardinA233260Literal.result 中给出完整证明，审核的解答通过计数相等衔接该定理。",
+      "credit": "原猜想归于 R. H. Hardin，见署期 2013 年 12 月 6 日的 OEIS A233260 第 7 版名称、偏移、公式和作者栏。后续形式化证明归于 Trureturing，蓝图定理 1.31 登记了解题声明。",
+      "motivation": "Hardin 在 OEIS A233260 中提出五行六色反对角线归一化阵列计数的经验七阶递推。该等式使宽度十二起的所有计数由之前的计数确定。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $5\\times n$ 阵列 $A=(a_{r,j})$ 的个数，阵列元素取自 $\\{0,1,2,3,4,5\\}$。行、列均从零开始编号。\n\n- 左上角的元素为 $a_{0,0}=0$。\n- 对每一对水平相邻格 $(r,j),(r,j+1)$ 和反对角线相邻格 $(r,j+1),(r+1,j)$，两格元素不同，且其和不等于 $5$。两个格子都在阵列内时才应用这条规则。\n- 按行优先下标 $rn+j$ 从小到大排列，每个 $2$、$3$ 或 $4$ 之前都出现过 $1$，每个 $3$ 之前都出现过 $2$。颜色可以缺席。\n\n证明或否证 Hardin 根据计算提出的断言，即对每个整数 $n>11$，以下等式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&512a(n-1)-65536a(n-2)+2490368a(n-3)\\\\\n&+17825792a(n-4)-2818572288a(n-5)\\\\\n&+51539607552a(n-6)-274877906944a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin 五行反对角线阵列计数的七阶递推（OEIS A233260）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200851-B6A7-HardinA233260FiveRowAntidiagonalRecurrence",
+  "review_scope": {
+    "boundary_cases": "Column adjacency requires j+1<n and both bounded row indices. Width one has no such edges. At the first asserted index twelve, all seven preceding indices are at least five.",
+    "correspondence": {
+      "conclusion": "The target claims the seven-lag equality itself for every integer n>11, with all natural counts cast to integers before signed arithmetic. All seven lag indices and coefficients match the original FORMULA.",
+      "correspondence": "Each proposal excerpt is a contiguous substring of the frozen README and each Lean fragment a contiguous substring of the frozen Target.lean. The actual publication request and response agree byte-for-byte on the Lean text and agree on the displayed bilingual definitions and equality.",
+      "definitions": "Five rows, positive integer columns, six colours, top-left zero, the horizontal and upper-right to lower-left edges, strict row-major predecessor constraints and filtered finite cardinality agree in both languages and the Lean target.",
+      "hypotheses": "Every count referenced in the equality has positive width because n is an integer greater than eleven and the maximum lag is seven. Within-array adjacency and the predecessor implications are exactly reflected in legal and normal.",
+      "reviewer": "site-review-_e6d4GKl2HKAVBauXIItWBTJcebBU_M4vhrLVJ8fFNU",
+      "scope": "The original A233260 assertion is fully covered. The independent A233261 entry has six rows and its own recurrence and separate problem ID. The dossier’s minimality and sharp-onset observations have no independent question in the A233260 source.",
+      "source_statement": "OEIS A233260 NAME and OFFSET define the legal array count and FORMULA gives exactly the empirical equality for n>11. The AUTHOR field names R. H. Hardin."
+    },
+    "dependencies": "The target uses standard Mathlib Fin, Finset, natural and integer arithmetic. The source is the archived OEIS entry. The later proof is the pinned Trureturing result with the same definitions and signed lag equality.",
+    "domains": "Natural widths index finite arrays with rows in Fin 5, columns in Fin n and values in Fin 6. The asserted recurrence quantifies integers, converts positive indices to naturals, and compares counts in ℤ.",
+    "nonvacuity": "For every positive width take every row to have entry zero in even columns and one in odd columns. This array meets the top-left, both adjacency and predecessor requirements. The width hypothesis admits twelve.",
+    "preparer": "site-publication-e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
+    "reviewer": "site-review-_e6d4GKl2HKAVBauXIItWBTJcebBU_M4vhrLVJ8fFNU",
+    "source_sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4",
+    "target_digest": "88fc59e9d97213f4168a7d7d0afcef7c5763675acf471012ca9c4c349368b7b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "Revision 7, NAME (%N), OFFSET (%O) and FORMULA (%F). The formula is labelled “Empirical” and states the seven-lag identity for $n>11$. The AUTHOR field (%A) credits R. H. Hardin and dates the entry 6 December 2013.",
+    "path": "README.md",
+    "prior_credit": "Trureturing proves Hardin’s full empirical recurrence for every integer $n>11$ in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233260Literal.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The theorem and the target count arrays with the same literal adjacency and normalization conditions.",
+    "revision": "e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
+    "sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4"
+  },
+  "source_digest": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4",
+  "sources": {
+    "README.md": {
+      "sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA233260Target.normal {n : ℕ} (A : Fin 5 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\ndef HardinA233260Target.legal {n : ℕ} (A : Fin 5 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 5),\n      (r = s ∨ r.val = s.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧\n    HardinA233260Target.normal A\n\nnoncomputable def HardinA233260Target.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin 5 × Fin n → Fin 6 => HardinA233260Target.legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℤ, 11 < n →\n    (HardinA233260Target.count n.toNat : ℤ) =\n      512 * (HardinA233260Target.count (n - 1).toNat : ℤ) -\n      65536 * (HardinA233260Target.count (n - 2).toNat : ℤ) +\n      2490368 * (HardinA233260Target.count (n - 3).toNat : ℤ) +\n      17825792 * (HardinA233260Target.count (n - 4).toNat : ℤ) -\n      2818572288 * (HardinA233260Target.count (n - 5).toNat : ℤ) +\n      51539607552 * (HardinA233260Target.count (n - 6).toNat : ℤ) -\n      274877906944 * (HardinA233260Target.count (n - 7).toNat : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "88fc59e9d97213f4168a7d7d0afcef7c5763675acf471012ca9c4c349368b7b8"
+  },
+  "target_id": "proposition"
+}

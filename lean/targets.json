@@ -24,6 +24,30 @@
           "value": "从宽度十二起，每个计数都由前七项确定。因此，前十一项确定了所有正整数宽度的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Column adjacency requires j+1<n and both bounded row indices. Width one has no such edges. At the first asserted index twelve, all seven preceding indices are at least five.",
+        "correspondence": {
+          "conclusion": "The target claims the seven-lag equality itself for every integer n>11, with all natural counts cast to integers before signed arithmetic. All seven lag indices and coefficients match the original FORMULA.",
+          "correspondence": "Each proposal excerpt is a contiguous substring of the frozen README and each Lean fragment a contiguous substring of the frozen Target.lean. The actual publication request and response agree byte-for-byte on the Lean text and agree on the displayed bilingual definitions and equality.",
+          "definitions": "Five rows, positive integer columns, six colours, top-left zero, the horizontal and upper-right to lower-left edges, strict row-major predecessor constraints and filtered finite cardinality agree in both languages and the Lean target.",
+          "hypotheses": "Every count referenced in the equality has positive width because n is an integer greater than eleven and the maximum lag is seven. Within-array adjacency and the predecessor implications are exactly reflected in legal and normal.",
+          "reviewer": "site-review-_e6d4GKl2HKAVBauXIItWBTJcebBU_M4vhrLVJ8fFNU",
+          "scope": "The original A233260 assertion is fully covered. The independent A233261 entry has six rows and its own recurrence and separate problem ID. The dossier’s minimality and sharp-onset observations have no independent question in the A233260 source.",
+          "source_statement": "OEIS A233260 NAME and OFFSET define the legal array count and FORMULA gives exactly the empirical equality for n>11. The AUTHOR field names R. H. Hardin."
+        },
+        "dependencies": "The target uses standard Mathlib Fin, Finset, natural and integer arithmetic. The source is the archived OEIS entry. The later proof is the pinned Trureturing result with the same definitions and signed lag equality.",
+        "domains": "Natural widths index finite arrays with rows in Fin 5, columns in Fin n and values in Fin 6. The asserted recurrence quantifies integers, converts positive indices to naturals, and compares counts in ℤ.",
+        "evidence": {
+          "audit_sha256": "0fa9980cf6841b6357fd9abe2548c0c1de9c1af4db838151ea130716eceb401a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9f6e0bc115f07a5afab2ef88ebfed14951d01b4f59e105cab4d7ecdebd8f060"
+        },
+        "nonvacuity": "For every positive width take every row to have entry zero in even columns and one in odd columns. This array meets the top-left, both adjacency and predecessor requirements. The width hypothesis admits twelve.",
+        "preparer": "site-publication-e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
+        "reviewer": "site-review-_e6d4GKl2HKAVBauXIItWBTJcebBU_M4vhrLVJ8fFNU",
+        "source_sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4",
+        "target_digest": "88fc59e9d97213f4168a7d7d0afcef7c5763675acf471012ca9c4c349368b7b8"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
         "sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "88fc59e9d97213f4168a7d7d0afcef7c5763675acf471012ca9c4c349368b7b8"
     }
   }

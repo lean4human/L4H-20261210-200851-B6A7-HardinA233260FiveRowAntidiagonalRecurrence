@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200851-B6A7-HardinA233260FiveRowAntidiagonalRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $5\\times n$ arrays $A=(a_{r,j})$ with entries in $\\{0,1,2,3,4,5\\}$. Index rows and columns from zero. Impose the following conditions.\n\n- The top-left entry is $a_{0,0}=0$.\n- The two entries at each horizontal pair $(r,j),(r,j+1)$ and each antidiagonal pair $(r,j+1),(r+1,j)$ are distinct and their sum differs from $5$. These rules apply whenever both cells lie in the array.\n- In the order of increasing row-major index $rn+j$, every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$. Colours may be absent.\n\nProve or disprove Hardin’s empirical assertion that the following equality holds in $\\mathbb{Z}$ for every integer $n>11$.\n\n$$\n\\begin{aligned}\na(n)={}&512a(n-1)-65536a(n-2)+2490368a(n-3)\\\\\n&+17825792a(n-4)-2818572288a(n-5)\\\\\n&+51539607552a(n-6)-274877906944a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin’s seven-lag recurrence for five-row antidiagonal arrays (OEIS A233260)",
+          "value": "The seven preceding counts determine the count at each width from twelve onward. The first eleven counts therefore determine the sequence at every positive width."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $5\\times n$ 阵列 $A=(a_{r,j})$ 的个数，阵列元素取自 $\\{0,1,2,3,4,5\\}$。行、列均从零开始编号。\n\n- 左上角的元素为 $a_{0,0}=0$。\n- 对每一对水平相邻格 $(r,j),(r,j+1)$ 和反对角线相邻格 $(r,j+1),(r+1,j)$，两格元素不同，且其和不等于 $5$。两个格子都在阵列内时才应用这条规则。\n- 按行优先下标 $rn+j$ 从小到大排列，每个 $2$、$3$ 或 $4$ 之前都出现过 $1$，每个 $3$ 之前都出现过 $2$。颜色可以缺席。\n\n证明或否证 Hardin 根据计算提出的断言，即对每个整数 $n>11$，以下等式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&512a(n-1)-65536a(n-2)+2490368a(n-3)\\\\\n&+17825792a(n-4)-2818572288a(n-5)\\\\\n&+51539607552a(n-6)-274877906944a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin 五行反对角线阵列计数的七阶递推（OEIS A233260）",
+          "value": "从宽度十二起，每个计数都由前七项确定。因此，前十一项确定了所有正整数宽度的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "Revision 7, NAME (%N), OFFSET (%O) and FORMULA (%F). The formula is labelled “Empirical” and states the seven-lag identity for $n>11$. The AUTHOR field (%A) credits R. H. Hardin and dates the entry 6 December 2013.",
+        "path": "README.md",
+        "prior_credit": "Trureturing proves Hardin’s full empirical recurrence for every integer $n>11$ in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233260Literal.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. The theorem and the target count arrays with the same literal adjacency and normalization conditions.",
+        "revision": "e57f5952083e30cfd2c365cd69eaaee6aa87cd00",
+        "sha256": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4"
+      },
+      "state": "preparing",
+      "target_digest": "88fc59e9d97213f4168a7d7d0afcef7c5763675acf471012ca9c4c349368b7b8"
+    }
+  }
 }

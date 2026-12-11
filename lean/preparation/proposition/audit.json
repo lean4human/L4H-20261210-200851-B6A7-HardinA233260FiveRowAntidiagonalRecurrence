@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one there are five cells and six possible values per cell before restrictions. The recurrence uses widths at least five.",
+      "clause": "array-domain",
+      "conclusion": "The declared array type admits every function on that grid before the legality predicates are imposed.",
+      "definitions": "Fin 5 × Fin n → Fin 6 represents exactly arrays indexed from zero with six possible values.",
+      "dependencies": "Fin products, function types and natural-number values have their standard Mathlib meanings. The count uses finite enumeration.",
+      "hypotheses": "Widths in the source start at one by OFFSET 1,1. Every width used by the final equality is positive.",
+      "nonvacuity": "For every positive width the array constant across each column and alternating colours zero and one between columns is legal.",
+      "quantifiers": "For every positive width n, each cell ranges over the full five-row by n-column grid.",
+      "scope_and_credit": "OEIS A233260 NAME and OFFSET, original entry credited to R. H. Hardin, fix the five-row rather than variable-height domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the sole column is indexed by zero and the same top-left condition applies.",
+      "clause": "top-left",
+      "conclusion": "The existential conjunction is equivalent to requiring a_{0,0}=0 at each positive width.",
+      "definitions": "The first component of cell (0,j) is row zero, and j.val = 0 designates column zero.",
+      "dependencies": "The existential uses Fin n and the value projection of its bounded column index. No additional predicate is required.",
+      "hypotheses": "The grid has five rows and positive width, so the designated first cell exists and is unique.",
+      "nonvacuity": "An array whose columns alternate zero and one, starting at zero, meets the top-left condition at every positive width.",
+      "quantifiers": "There is a column index j of value zero for each positive width, and the top-left entry must equal zero.",
+      "scope_and_credit": "The top-left element zero requirement is explicitly in Hardin’s NAME field at archived HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one has no adjacent columns. At the first and last rows only the in-range antidiagonal pairs are quantified.",
+      "clause": "adjacency",
+      "conclusion": "Each required pair has unequal colours and natural-value sum different from five, equivalent to excluding equality and complements.",
+      "definitions": "r=s yields horizontal edges. r.val=s.val+1 yields left lower row r and right upper row s, exactly the antidiagonal direction.",
+      "dependencies": "Lean uses Fin value projections for the sum, hence ordinary natural addition without reduction modulo six.",
+      "hypotheses": "The condition j.val+1<n bounds the right column. Both row indices lie in Fin 5, so both endpoints are actual cells.",
+      "nonvacuity": "Columns alternating zero and one have unequal endpoints with sum one on every horizontal and antidiagonal edge.",
+      "quantifiers": "For every adjacent column pair j,j+1 within the grid and all bounded row indices r,s, the stated implication applies.",
+      "scope_and_credit": "Hardin’s NAME explicitly names horizontal and antidiagonal neighbors. The target includes precisely these two edge directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell neither required predecessor can occur. An absent colour 2, 3 or 4 makes its corresponding implication vacuous.",
+      "clause": "row-major-normalization",
+      "conclusion": "The two implications express the required order of first occurrences whenever the relevant colours appear.",
+      "definitions": "The strict comparison q.1.val*n+q.2.val < p.1.val*n+p.2.val is increasing row-major rank on zero-indexed coordinates.",
+      "dependencies": "Top-left and adjacency are conjoined with normal in legal. Strict natural rank is injective on the bounded positive-width grid.",
+      "hypotheses": "The two antecedents test only the specified colours. Other colours and absent colours impose no witness obligation.",
+      "nonvacuity": "The alternating zero-and-one column array avoids colours 2,3,4 and satisfies both strict predecessor implications.",
+      "quantifiers": "For every cell p with colour 2, 3 or 4 there exists an earlier cell q of colour 1. Every colour 3 separately requires an earlier 2.",
+      "scope_and_credit": "Hardin’s NAME specifies 1 before 2,3,4 and 2 before 3 in row-major order. The display preserves the literal normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the adjacency implication has empty range and the top-left and normalization still apply. The recurrence never calls count zero.",
+      "clause": "literal-count",
+      "conclusion": "The value a(n) is the number of arrays satisfying all listed conditions, with one contribution per legal function.",
+      "definitions": "Finset.univ on the finite function type contains each array once. Filtering by legal and taking card yields the natural count.",
+      "dependencies": "The finite enumeration uses Mathlib Finset.univ, filter and card. Classical decidability enables the predicate filter without affecting membership.",
+      "hypotheses": "The legal predicate conjoins the top-left, required adjacent pairs and row-major predecessor conditions from the statement.",
+      "nonvacuity": "The explicit alternating-column example is a member of the filtered finite set at each positive width.",
+      "quantifiers": "For every natural width the definition filters the finite universe of all grid-to-colour functions, with positive widths used in the claim.",
+      "scope_and_credit": "Hardin’s normalized arrays define the count. The parenthetical unlabeled-colouring description is implemented through the stated normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture starts at n=12, where the oldest index is five. At n=11 the source makes no equality claim.",
+      "clause": "seven-lag-recurrence",
+      "conclusion": "The equality has coefficients 512, -65536, 2490368, 17825792, -2818572288, 51539607552, -274877906944, in lag order one through seven.",
+      "definitions": "Natural array counts are cast to integers. Int.toNat is applied to n and each of the seven signed lag indices before counting.",
+      "dependencies": "The equality uses only the previously defined literal count and ordinary integer arithmetic. It needs no external recurrence, finite-prefix assumption or extra hypothesis.",
+      "hypotheses": "The sole width restriction is 11<n. It implies n-k≥5 for every k from one to seven, ensuring all indices are positive.",
+      "nonvacuity": "The integer n=12 satisfies the hypothesis, and the count at every referenced positive width is well-defined and nonempty.",
+      "quantifiers": "The target universally quantifies n : ℤ with 11<n, exactly every integer width from twelve onward.",
+      "scope_and_credit": "The FORMULA field of R. H. Hardin’s A233260 labels the identity Empirical. The fixed Trureturing result is a later proof of the entire equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9f6e0bc115f07a5afab2ef88ebfed14951d01b4f59e105cab4d7ecdebd8f060",
+  "repository": "lean4human/L4H-20261210-200851-B6A7-HardinA233260FiveRowAntidiagonalRecurrence",
+  "reviewer_operation": "site-review-_e6d4GKl2HKAVBauXIItWBTJcebBU_M4vhrLVJ8fFNU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A233260 NAME (line 131), OFFSET (line 184), FORMULA (line 241) and AUTHOR (line 340) establish one exact empirical seven-lag assertion by R. H. Hardin. The source also contains data, the row-five parent-table comment, width-two examples and cross-references. The six audited clauses account for the full count, every constraint, positive index range and complete signed equality. The dossier and Blueprint Theorem 1.31 identify the later formal proof. A233261 has an independent source and separately registered six-row target. The original A233260 entry raises no additional independent subquestion.",
+  "source_digest": "d9fb21a8278592c41e8f308a75f712b5f0391aa57e61067042ab3ef5e2d511d4",
+  "target_id": "proposition"
+}

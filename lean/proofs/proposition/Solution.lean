@@ -8,8 +8,10 @@ private theorem hardinA233260_count_eq (n : ℕ) :
     HardinA233260Target.count n = HardinA233260Literal.a n := by
   unfold HardinA233260Target.count HardinA233260Literal.a
   refine congrArg Finset.card (Finset.ext fun A => ?_)
-  simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using
-    (Iff.rfl : HardinA233260Target.legal A ↔ HardinA233260Literal.Legal A)
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · exact fun h => h
+  · exact fun h => h
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
